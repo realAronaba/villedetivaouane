@@ -1,0 +1,33 @@
+# Dependencies and build outputs
+node_modules/
+.pnpm-store/
+.turbo/
+.corepack/
+.tools/
+.next/
+dist/
+build/
+coverage/
+out/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and reports
+*.log
+reports/
+playwright-report/
+test-results/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
