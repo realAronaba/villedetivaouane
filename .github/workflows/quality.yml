@@ -46,6 +46,37 @@ jobs:
       - name: Scan for secrets
         run: docker run --rm -v "${{ github.workspace }}:/repo" -w /repo ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git --redact --no-banner /repo
 
+      - name: Verify Gitleaks rejects a synthetic credential
+        shell: bash
+        run: |
+          fixture_repo="${RUNNER_TEMP}/gitleaks-self-test"
+          mkdir -p "$fixture_repo"
+          git -C "$fixture_repo" init --quiet
+          git -C "$fixture_repo" config user.name "Gitleaks self-test"
+          git -C "$fixture_repo" config user.email "gitleaks-self-test@example.invalid"
+          synthetic_key="AKIA"
+          synthetic_key+="Q7N2L9M4P8R3T5X1"
+          printf 'AWS_ACCESS_KEY_ID=%s\n' "$synthetic_key" > "$fixture_repo/.env"
+          git -C "$fixture_repo" add .env
+          git -C "$fixture_repo" commit --quiet -m "synthetic credential fixture"
+
+          scan_log="${RUNNER_TEMP}/gitleaks-self-test.log"
+          set +e
+          docker run --rm \
+            --volume "$fixture_repo:/repo" \
+            --workdir /repo \
+            ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git --redact --no-banner /repo > "$scan_log" 2>&1
+          scan_status=$?
+          set -e
+          cat "$scan_log"
+
+          if [[ "$scan_status" -ne 1 ]] || ! grep -qi "aws-access-token" "$scan_log"; then
+            echo "::error::Gitleaks did not report the synthetic AWS credential."
+            exit 1
+          fi
+          echo "Gitleaks rejected the synthetic credential as expected."
+
       - name: Run Semgrep security rules
         run: docker run --rm -v "${{ github.workspace }}:/src" semgrep/semgrep:1.184.0 semgrep scan --config p/ci --error /src
 

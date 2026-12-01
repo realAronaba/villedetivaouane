@@ -1,6 +1,6 @@
 # Phase 1 — Plan des fondations
 
-**Statut :** CI complète réussie ; critères applicatifs et sonde Gitleaks restants
+**Statut :** CI complète réussie ; auto-test Gitleaks ajouté, validation applicative différée
 **Date :** 1 décembre 2026
 
 ## Objectif
@@ -20,7 +20,7 @@
 - L'hébergeur, la région des données, l'IdP et les intégrations ne sont pas choisis. Aucun secret ni service réel ne sera configuré.
 - TypeScript 6.0 est retenu pour la compatibilité annoncée de l'outillage TypeScript ESLint ; l'adoption de TypeScript 7 sera réévaluée quand la chaîne d'outils le prend officiellement en charge.
 - Les applications ne sont pas encore présentes ; les images et workflows restent des fondations à compléter lors des phases applicatives.
-- Aucun jeu de tests permanent n'est ajouté à cette étape. Les vérifications d'acceptation autorisées sont consignées ci-dessous ; la phase ne sera pas déclarée verte sans preuve complète.
+- Aucun jeu de tests applicatif permanent n'est ajouté à cette étape. Le workflow inclut un auto-test de détection Gitleaks ; les vérifications d'acceptation sont consignées ci-dessous.
 
 ## Vérification prévue
 
@@ -36,6 +36,6 @@ Après mise en place des fichiers, inspecter le diff, la configuration et le wor
 - La sonde temporaire d'import interdit entre deux domaines a d'abord révélé un chevauchement des éléments `domain` et `core`. Après correction des patterns ESLint, `boundaries/dependencies` rejette l'import comme attendu ; les fichiers temporaires ont été supprimés.
 - Le schéma Zod public rejette les variables requises manquantes. Le build racine réussit toutefois sans elles, car seule la bibliothèque `packages/config` est construite et aucune application n'est encore présente ; ce critère reste à satisfaire au niveau d'une application.
 - Docker n'est pas disponible localement ; Trivy a néanmoins passé le scan CI.
-- Rejet d'un faux secret Gitleaks : non vérifié. Aucun test permanent n'a été ajouté ; la sonde temporaire des frontières a été exécutée.
+- Le workflow contient maintenant un auto-test CI avec un identifiant AWS synthétique stocké dans un dépôt temporaire hors du workspace. Son rejet reste à confirmer sur le prochain run.
 
 La Phase 1 n'est donc pas marquée acceptée.
