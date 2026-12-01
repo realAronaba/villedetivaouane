@@ -55,7 +55,7 @@ jobs:
           git -C "$fixture_repo" config user.name "Gitleaks self-test"
           git -C "$fixture_repo" config user.email "gitleaks-self-test@example.invalid"
           synthetic_key="AKIA"
-          synthetic_key+="Q7N2L9M4P8R3T5X1"
+          synthetic_key+="QWERTYUIOPASDFGH"
           printf 'AWS_ACCESS_KEY_ID=%s\n' "$synthetic_key" > "$fixture_repo/.env"
           git -C "$fixture_repo" add .env
           git -C "$fixture_repo" commit --quiet -m "synthetic credential fixture"
