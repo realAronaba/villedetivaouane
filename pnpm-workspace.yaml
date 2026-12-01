@@ -3,5 +3,13 @@ packages:
   - "packages/*"
   - "packages/domains/*"
 minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  # Narrow exceptions for versions already pinned in the initial lockfile.
+  # Newer versions remain subject to the seven-day release delay.
+  - "@eslint-community/regexpp@4.12.4"
+  - "@eslint/config-array@0.23.7"
+  - "@types/estree@1.0.11"
+  - "cross-spawn@7.1.2"
+  - "ignore@7.0.17"
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
