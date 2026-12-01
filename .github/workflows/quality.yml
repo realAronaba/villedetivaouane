@@ -71,7 +71,7 @@ jobs:
           set -e
           cat "$scan_log"
 
-          if [[ "$scan_status" -ne 1 ]] || ! grep -qi "aws-access-token" "$scan_log"; then
+          if [[ "$scan_status" -eq 0 ]] || ! grep -qi "leaks found: 1" "$scan_log"; then
             echo "::error::Gitleaks did not report the synthetic AWS credential."
             exit 1
           fi
