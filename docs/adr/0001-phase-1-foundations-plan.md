@@ -1,6 +1,6 @@
 # Phase 1 — Plan des fondations
 
-**Statut :** fondations en place, acceptation non démontrée
+**Statut :** CI complète réussie ; critères applicatifs et sonde Gitleaks restants
 **Date :** 1 décembre 2026
 
 ## Objectif
@@ -31,10 +31,11 @@ Après mise en place des fichiers, inspecter le diff, la configuration et le wor
 - `pnpm install --frozen-lockfile --ignore-scripts` : réussi lors de la validation initiale avec pnpm 11.28.12. Après activation des politiques de chaîne d'approvisionnement, la relance locale a échoué sur l'accès à `registry.npmjs.org` (`ECONNREFUSED`) pendant la revalidation des métadonnées du lockfile.
 - `pnpm lint`, `pnpm typecheck` et `pnpm build` : réussis localement lors de la validation initiale. La nouvelle tentative locale est bloquée au même accès réseau avant l'exécution des scripts.
 - Le run GitHub Actions `46634800655` sur le commit initial `9df68e7` a réussi l'installation figée, lint, typecheck, build, audit (`No known vulnerabilities found`) et Gitleaks (`no leaks found`). Semgrep a signalé quatre règles d'approvisionnement manquantes ; Trivy a été ignoré à la suite de cet échec.
-- Le correctif des règles Semgrep a ensuite révélé que cinq versions déjà épinglées dans le lockfile avaient moins de sept jours. Des exceptions pnpm limitées à ces versions exactes ont été ajoutées ; les nouvelles versions restent soumises au délai de sept jours. L'audit du premier run n'avait signalé aucune vulnérabilité. L'installation figée et le scan complet doivent encore confirmer ce réglage.
+- Le second run `46636117306` a confirmé la configuration Semgrep mais rejeté cinq versions déjà épinglées dans le lockfile car elles avaient moins de sept jours. Des exceptions pnpm limitées à ces versions exactes ont été ajoutées ; les nouvelles versions restent soumises au délai de sept jours.
+- Le run `46636758098` sur `bc3ef84` a réussi l'installation figée, lint, typecheck, build, audit, Gitleaks, Semgrep et Trivy.
 - La sonde temporaire d'import interdit entre deux domaines a d'abord révélé un chevauchement des éléments `domain` et `core`. Après correction des patterns ESLint, `boundaries/dependencies` rejette l'import comme attendu ; les fichiers temporaires ont été supprimés.
 - Le schéma Zod public rejette les variables requises manquantes. Le build racine réussit toutefois sans elles, car seule la bibliothèque `packages/config` est construite et aucune application n'est encore présente ; ce critère reste à satisfaire au niveau d'une application.
-- Docker n'est pas disponible localement. Trivy reste à vérifier dans un run CI complet après correction de Semgrep.
+- Docker n'est pas disponible localement ; Trivy a néanmoins passé le scan CI.
 - Rejet d'un faux secret Gitleaks : non vérifié. Aucun test permanent n'a été ajouté ; la sonde temporaire des frontières a été exécutée.
 
 La Phase 1 n'est donc pas marquée acceptée.
