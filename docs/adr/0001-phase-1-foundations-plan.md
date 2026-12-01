@@ -1,6 +1,6 @@
 # Phase 1 — Plan des fondations
 
-**Statut :** CI complète réussie ; auto-test Gitleaks ajouté, validation applicative différée
+**Statut :** CI complète et auto-test Gitleaks réussis ; validation applicative différée
 **Date :** 1 décembre 2026
 
 ## Objectif
@@ -33,9 +33,10 @@ Après mise en place des fichiers, inspecter le diff, la configuration et le wor
 - Le run GitHub Actions `46634800655` sur le commit initial `9df68e7` a réussi l'installation figée, lint, typecheck, build, audit (`No known vulnerabilities found`) et Gitleaks (`no leaks found`). Semgrep a signalé quatre règles d'approvisionnement manquantes ; Trivy a été ignoré à la suite de cet échec.
 - Le second run `46636117306` a confirmé la configuration Semgrep mais rejeté cinq versions déjà épinglées dans le lockfile car elles avaient moins de sept jours. Des exceptions pnpm limitées à ces versions exactes ont été ajoutées ; les nouvelles versions restent soumises au délai de sept jours.
 - Le run `46636758098` sur `bc3ef84` a réussi l'installation figée, lint, typecheck, build, audit, Gitleaks, Semgrep et Trivy.
+- Le run final `46638639649` sur `b7840fc` a aussi réussi tous les contrôles, y compris l'auto-test qui confirme que Gitleaks rejette un faux identifiant AWS dans un dépôt temporaire.
 - La sonde temporaire d'import interdit entre deux domaines a d'abord révélé un chevauchement des éléments `domain` et `core`. Après correction des patterns ESLint, `boundaries/dependencies` rejette l'import comme attendu ; les fichiers temporaires ont été supprimés.
 - Le schéma Zod public rejette les variables requises manquantes. Le build racine réussit toutefois sans elles, car seule la bibliothèque `packages/config` est construite et aucune application n'est encore présente ; ce critère reste à satisfaire au niveau d'une application.
 - Docker n'est pas disponible localement ; Trivy a néanmoins passé le scan CI.
-- Le workflow contient maintenant un auto-test CI avec un identifiant AWS synthétique stocké dans un dépôt temporaire hors du workspace. Son rejet reste à confirmer sur le prochain run.
+- Le faux identifiant AWS de l'auto-test est détecté (`leaks found: 1`) dans un dépôt temporaire hors du workspace ; aucun faux secret n'est ajouté au dépôt du projet.
 
 La Phase 1 n'est donc pas marquée acceptée.
