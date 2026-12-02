@@ -17,4 +17,4 @@ Ne publiez pas une vulnérabilité exploitable dans une issue publique. Transmet
 
 ## État actuel
 
-Le dépôt est en phase de fondation. Il ne contient pas encore d'application déployée, d'endpoint de signalement dédié, de base de données ou de traitement de données personnelles.
+Le dépôt contient un premier site public statique en français et en anglais. Il ne contient pas encore d'application déployée, d'endpoint de signalement dédié, de base de données connectée ni de traitement de données personnelles. Le site n'accepte aucune soumission et ne charge pas de contenu depuis un service tiers. Il ne doit pas être présenté comme prêt pour la production ; les en-têtes de sécurité complets, l'hébergement, la publication de contenu et les tests d'accessibilité instrumentés restent à mettre en place.

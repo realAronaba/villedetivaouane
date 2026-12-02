@@ -37,8 +37,30 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Verify public build requires its environment
+        shell: bash
+        run: |
+          validation_log="${RUNNER_TEMP}/public-build-missing-env.log"
+          set +e
+          env -u PUBLIC_CONTENT_DATABASE_URL -u PUBLIC_MEDIA_ORIGIN \
+            pnpm exec turbo run build --filter=@app/public --force > "$validation_log" 2>&1
+          build_status=$?
+          set -e
+          cat "$validation_log"
+
+          if [[ "$build_status" -eq 0 ]] \
+            || ! grep -q "PUBLIC_CONTENT_DATABASE_URL" "$validation_log" \
+            || ! grep -q "PUBLIC_MEDIA_ORIGIN" "$validation_log"; then
+            echo "::error::The public build did not reject missing environment variables."
+            exit 1
+          fi
+          echo "The public build rejected both missing environment variables as expected."
+
       - name: Build workspace packages
         run: pnpm build
+        env:
+          PUBLIC_CONTENT_DATABASE_URL: postgresql://localhost:5432/tivaouane_public?sslmode=verify-full
+          PUBLIC_MEDIA_ORIGIN: http://localhost:3001
 
       - name: Audit dependency advisories
         run: pnpm audit

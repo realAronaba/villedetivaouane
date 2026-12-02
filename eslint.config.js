@@ -64,4 +64,28 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    files: ["apps/public/**/*.{js,mjs,cjs,ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@app/config",
+              message: "Import only @app/config/public in the public application.",
+            },
+            {
+              name: "@app/config/citizen",
+              message: "The public application must not import citizen environment configuration.",
+            },
+            {
+              name: "@app/config/admin",
+              message: "The public application must not import admin environment configuration.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 );

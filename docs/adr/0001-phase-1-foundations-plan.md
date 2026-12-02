@@ -1,6 +1,6 @@
 # Phase 1 — Plan des fondations
 
-**Statut :** CI complète et auto-test Gitleaks réussis ; validation applicative différée
+**Statut :** gate du build validé localement ; exécution CI après ajout des variables synthétiques en attente
 **Date :** 1 décembre 2026
 
 ## Objectif
@@ -35,7 +35,8 @@ Après mise en place des fichiers, inspecter le diff, la configuration et le wor
 - Le run `46636758098` sur `bc3ef84` a réussi l'installation figée, lint, typecheck, build, audit, Gitleaks, Semgrep et Trivy.
 - Le run `46638639649` sur `b7840fc` a réussi tous les contrôles, y compris l'auto-test qui confirme que Gitleaks rejette un faux identifiant AWS dans un dépôt temporaire. Le run `46638902491`, déclenché par la mise à jour de ce compte rendu, a également réussi.
 - La sonde temporaire d'import interdit entre deux domaines a d'abord révélé un chevauchement des éléments `domain` et `core`. Après correction des patterns ESLint, `boundaries/dependencies` rejette l'import comme attendu ; les fichiers temporaires ont été supprimés.
-- Les schémas Zod public, citoyen et administration rejettent chacun un objet d'environnement vide (sonde Node exécutée sur le build de `packages/config`). Le build racine réussit toutefois sans variables, car aucune application n'est encore présente pour appeler ces parseurs au démarrage ; le critère « build impossible avec une variable manquante » reste à prouver lors de l'intégration d'une application.
+- Les schémas Zod public, citoyen et administration rejettent chacun un objet d'environnement vide (sonde Node exécutée sur le build de `packages/config`). Avant l'ajout de `apps/public`, le build racine réussissait sans variables car aucune application n'appelait ces parseurs ; l'intégration ci-dessous ferme ce manque en local.
+- Après l'ajout du socle `apps/public`, `pnpm build` échoue sans `PUBLIC_CONTENT_DATABASE_URL` et `PUBLIC_MEDIA_ORIGIN`, puis réussit avec les valeurs locales de `apps/public/.env.example`. Les routes `/fr` et `/en` sont générées en statique. Le workflow CI vérifie désormais l'échec sans variables et fournit deux valeurs locales synthétiques au build normal ; son prochain run devra confirmer le résultat.
 - Docker n'est pas disponible localement ; Trivy a néanmoins passé le scan CI.
 - Le faux identifiant AWS de l'auto-test est détecté (`leaks found: 1`) dans un dépôt temporaire hors du workspace ; aucun faux secret n'est ajouté au dépôt du projet.
 

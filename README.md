@@ -4,18 +4,20 @@ Monorepo pnpm/Turborepo destiné au site public de la Ville, au portail citoyen 
 
 ## État du projet
 
-Le dépôt démarre par la Phase 1 : fondations du monorepo, validation des variables d'environnement, règles TypeScript/ESLint et premiers contrôles de sécurité. Les contrôles statiques locaux passent, mais l'acceptation de la phase reste à démontrer avec la CI et les scans de secrets/conteneurs. Les applications web et les parcours métier ne sont pas encore présentes.
+Le dépôt contient les fondations du monorepo et un premier socle du site public bilingue. Les rubriques publiques sont des espaces de publication sans contenu municipal inventé. Les fonctions de publication, les données, l'identité, la cartographie et le déploiement restent à réaliser dans leurs phases respectives.
 
 ## Prérequis
 
 - Node.js `22.13.0` ou plus récent dans la branche 22.
 - pnpm `11.28.12`.
 
-## Démarrage des fondations
+## Démarrer le site public
 
 1. Installer les dépendances avec `pnpm install --frozen-lockfile`.
-2. Copier `.env.example` vers un fichier `.env` local et fournir des valeurs synthétiques de développement pour l'application en cours.
-3. Lancer les vérifications statiques avec `pnpm lint`, `pnpm typecheck` et `pnpm audit`.
-4. Avec `pre-commit` installé dans l'environnement de développement, activer le scan des secrets avant commit avec `pre-commit install` (Docker doit être disponible).
+2. Copier `apps/public/.env.example` vers `apps/public/.env.local`. Ces valeurs sont des exemples locaux et aucune connexion n'est faite à ces services.
+3. Lancer `pnpm dev`, puis ouvrir [http://localhost:3000](http://localhost:3000). Le site redirige vers la version française ; `/en` ouvre la version anglaise.
+4. Lancer les vérifications avec `pnpm lint`, `pnpm typecheck`, `pnpm build` et `pnpm audit`.
 
-Les applications ne sont pas encore présentes, donc `pnpm dev` n'ouvre pas encore de site. Les variables de production doivent venir d'un gestionnaire de secrets, jamais d'un fichier versionné.
+`apps/public` vérifie les variables `PUBLIC_CONTENT_DATABASE_URL` et `PUBLIC_MEDIA_ORIGIN` au chargement de sa configuration. Une valeur absente ou invalide arrête le démarrage et le build.
+
+Le dépôt n'est pas prêt pour la production. Les variables de production devront venir du gestionnaire de secrets retenu par la Ville, jamais d'un fichier versionné. Les règles de lancement et de sécurité sont décrites dans `AGENTS.md` et `docs/ARCHITECTURE.md`.

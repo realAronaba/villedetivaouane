@@ -4,7 +4,7 @@
 
 | Surface | Menaces STRIDE | Contrôles prévus |
 |---|---|---|
-| Site public | Usurpation du contenu, altération/désinformation, déni de service, divulgation de données | Publication à deux niveaux, site public en lecture seule, CDN/WAF, cache ISR, page statique de repli, CSP et audit des publications |
+| Site public | Usurpation du contenu, altération/désinformation, déni de service, divulgation de données | Publication à deux niveaux, site public en lecture seule, CDN/WAF, cache ISR, page statique de repli, CSP et audit des publications. Le premier socle n'affiche que des textes statiques sans collecte ni appel à un service tiers ; les protections d'hébergement et de publication restent à réaliser. |
 | Portail citoyen | Usurpation de compte, IDOR, modification de dossiers, déni de service, fuite de données | OIDC, sessions courtes, MFA citoyenne optionnelle, `secureAction()`, validation Zod, autorisation propriétaire + ressource, RLS, chiffrement par champ, limitation de débit |
 | Back-office | Compromission de compte privilégié, publication non autorisée, déni de service, élévation de privilèges, altération de l'audit | Realm staff séparé, MFA obligatoire, moindre privilège, validation par une seconde personne, contrôle de périmètre, audit append-only chaîné |
 | Uploads médias | Fichier malveillant, falsification de type, divulgation, surcharge de stockage | Quarantaine privée, taille/type contraints, magic bytes, scan ClamAV, suppression EXIF, URL signée courte |
